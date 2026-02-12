@@ -39,6 +39,14 @@
         </li>
       <% end %>
       <li role="separator" class="divider"></li>
+      <% if user_assignment.user.invitation_token.present? && !user_assignment.user.confirmed? %>
+        <li>
+          <%= link_to t('users.settings.teams.edit.user_dropdown.invitation_link_label'),
+                      user_team_invitation_link_path(user_assignment, format: :json),
+                      remote: true,
+                      data: { action: 'get-invitation-link' } %>
+        </li>
+      <% end %>
       <li>
         <%= destroy_uo_link %>
       </li>

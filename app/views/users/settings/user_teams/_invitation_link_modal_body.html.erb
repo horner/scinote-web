@@ -1,0 +1,25 @@
+<div class="modal-header">
+  <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+    <span aria-hidden="true">&times;</span>
+  </button>
+  <h4 class="modal-title"><%= t('users.settings.user_teams.invitation_link.title') %></h4>
+</div>
+<div class="modal-body">
+  <p><%= t('users.settings.user_teams.invitation_link.description', email: user.email) %></p>
+  <div class="form-group">
+    <label for="invitation-url-input"><%= t('users.settings.user_teams.invitation_link.url_label') %></label>
+    <div class="input-group">
+      <input type="text" id="invitation-url-input" class="form-control" value="<%= invitation_url %>" readonly>
+      <span class="input-group-btn">
+        <button class="btn btn-primary" type="button" data-action="copy-invitation-url" data-clipboard-target="#invitation-url-input">
+          <span class="sn-icon sn-icon-duplicate"></span>
+          <%= t('users.settings.user_teams.invitation_link.copy_button') %>
+        </button>
+      </span>
+    </div>
+    <p class="help-block"><%= t('users.settings.user_teams.invitation_link.help_text') %></p>
+  </div>
+</div>
+<div class="modal-footer">
+  <button type="button" class="btn btn-secondary" data-dismiss="modal"><%= t('general.close') %></button>
+</div>

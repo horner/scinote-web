@@ -259,6 +259,46 @@
       });
   }
 
+  function initInvitationLink() {
+    // Bind the "get invitation link" button in users dropdown
+    $(document).on(
+      'ajax:success',
+      "[data-action='get-invitation-link']",
+      function(e, data) {
+        var modal = $('#invitation-link-modal');
+        var modalContent = modal.find('.modal-content');
+
+        // Handle both Rails UJS event formats (older and newer)
+        var responseData = data || (e.detail && e.detail[0]);
+        if (responseData && responseData.html) {
+          modalContent.html(responseData.html);
+          modal.modal('show');
+        }
+      }
+    ).on(
+      'ajax:error',
+      "[data-action='get-invitation-link']",
+      function() {
+        HelperModule.flashAlertMsg(I18n.t('users.settings.user_teams.invitation_link.error'), 'danger');
+      }
+    );
+
+    // Copy invitation URL to clipboard
+    $(document).on('click', "[data-action='copy-invitation-url']", function() {
+      var input = document.getElementById('invitation-url-input');
+      input.select();
+      input.setSelectionRange(0, 99999); // For mobile devices
+
+      navigator.clipboard.writeText(input.value).then(function() {
+        HelperModule.flashAlertMsg(I18n.t('users.settings.user_teams.invitation_link.copied'), 'success');
+      }).catch(function() {
+        // Fallback for older browsers
+        document.execCommand('copy');
+        HelperModule.flashAlertMsg(I18n.t('users.settings.user_teams.invitation_link.copied'), 'success');
+      });
+    });
+  }
+
   initEditDescription();
   initUsersTable();
   initUpdateRoles();
@@ -266,4 +306,5 @@
   initReloadPageAfterInviteUsers();
   initNameUpdateEvent();
   initTeamSharePermission();
+  initInvitationLink();
 }());

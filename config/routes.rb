@@ -140,6 +140,9 @@ Rails.application.routes.draw do
     get 'users/settings/user_teams/:id/destroy_html',
         to: 'users/settings/user_teams#destroy_html',
         as: 'destroy_user_team_html'
+    get 'users/settings/user_teams/:id/invitation_link',
+        to: 'users/settings/user_teams#invitation_link',
+        as: 'user_team_invitation_link'
     delete 'users/settings/user_teams/:id',
            to: 'users/settings/user_teams#destroy',
            as: 'destroy_user_team'

@@ -3715,6 +3715,7 @@ en:
           user_dropdown:
             role_label: "User role"
             remove_label: "Remove"
+            invitation_link_label: "Get invitation link"
           delete_team_heading: "Delete workspace"
           can_delete_message: "This workspace can be deleted because it doesn't have any projects."
           delete_text: "Delete workspace."
@@ -3737,6 +3738,15 @@ en:
         leave_flash: "You have left %{team}."
         remove_flash: "%{user} has been successfully removed from the workspace %{team}"
         general_error: "Something went wrong"
+        invitation_link:
+          title: "Invitation Link"
+          description: "Share this link with %{email} so they can complete their account setup and join the workspace."
+          url_label: "Invitation URL"
+          copy_button: "Copy"
+          help_text: "Note: This link will replace any previously sent invitation link. The user must use this new link to complete registration."
+          copied: "Invitation link copied to clipboard!"
+          error: "Unable to generate invitation link. Please try again."
+          not_pending: "This user does not have a pending invitation."
 
   user_roles:
     predefined:

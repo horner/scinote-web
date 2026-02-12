@@ -5,9 +5,10 @@ module Users
       include InputSanitizeHelper
       include UserRolesHelper
 
-      before_action :load_user_assignment, only: %i(update leave_html destroy_html destroy)
+      before_action :load_user_assignment, only: %i(update leave_html destroy_html destroy invitation_link)
       before_action :check_manage_permissions, except: %i(leave_html destroy_html destroy)
       before_action :check_destroy_permissions, only: %i(leave_html destroy_html destroy)
+      before_action :check_manage_permissions, only: %i(invitation_link)
 
       def update
         if @user_assignment.update(update_params)
@@ -50,6 +51,30 @@ module Users
             partial: 'users/settings/user_teams/' \
                      'destroy_user_team_modal_body',
             locals: { user_assignment: @user_assignment },
+            formats: :html
+          )
+        }
+      end
+
+      def invitation_link
+        user = @user_assignment.user
+
+        unless user.invitation_token.present? && !user.confirmed?
+          render json: { error: I18n.t('users.settings.user_teams.invitation_link.not_pending') },
+                 status: :unprocessable_entity
+          return
+        end
+
+        # Regenerate invitation token to get a fresh raw token
+        user.send(:generate_invitation_token!)
+        user.save!
+
+        invitation_url = accept_user_invitation_url(invitation_token: user.raw_invitation_token)
+
+        render json: {
+          html: render_to_string(
+            partial: 'users/settings/user_teams/invitation_link_modal_body',
+            locals: { user: user, invitation_url: invitation_url },
             formats: :html
           )
         }
