@@ -4,97 +4,167 @@
 # or operating system, you probably want to add a global ignore instead:
 #   git config --global core.excludesfile '~/.gitignore_global'
 
-# Ignore bundler config.
+# =============================================================================
+# Ruby / Rails
+# =============================================================================
+
+# Bundler
 /.bundle
-
-# Ignore addons
-
-/addons
-
-# Ignore the default SQLite database.
-/db/*.sqlite3
-/db/*.sqlite3-journal
-
-# Ignore PostgreSQL dump files
-/db/*.dump
-
-# Ignore all logfiles and tempfiles.
-/log/*
-!/log/.keep
-/tmp
-
-# Ignore gems etc. if built in bundle
 /vendor/bundle
 
-# Ignore custom wmake user file
-wmake.sh
-
-# Windows image file caches
-Thumbs.db
-ehthumbs.db
-
-# Byebug temp file
-/.byebug_history
-
-# Ignore temporary files
-public/system/*
-
-# Ignore BioEddie installion in public folder
-public/bio_eddie/
-
-# Ignore ActiveStorage Disc service storage directory
-storage/
-
-$ Ignore compiled assets
-public/packs-test/*
-
-*.orig
-*.swp
-*.out
-*.db
-
-# Ignore application configuration
+# Environment and secrets
+/.env
+/.env.*
+!/.env.example
 /config/application.yml
+/config/master.key
+/config/credentials/*.key
 /production.env
 
-# Ignore rubocop cache files
-rubocop_cache
+# Databases
+/db/*.sqlite3
+/db/*.sqlite3-journal
+/db/*.sqlite3-shm
+/db/*.sqlite3-wal
+/db/*.dump
 
-# Ignore ESLint local instalation
-node_modules
+# Logs and temp files
+/log/*
+!/log/.keep
+/tmp/*
+!/tmp/.keep
+!/tmp/pids/
+/tmp/pids/*
+!/tmp/pids/.keep
 
-# Ignore Coverage output
-coverage
+# Spring
+/spring/*.pid
 
-# Added during webpacker install
-/public/packs
+# Bootsnap cache
+/tmp/cache/bootsnap*
+
+# =============================================================================
+# Testing / Code Quality
+# =============================================================================
+
+# Coverage
+/coverage
+
+# RuboCop
+/.rubocop-*
+/rubocop_cache
+
+# Byebug
+/.byebug_history
+
+# RSpec
+/.rspec_status
+
+# =============================================================================
+# JavaScript / Node
+# =============================================================================
+
+# Dependencies
 /node_modules
-.DS_Store
-app/javascript/src/componentLoader/components/*
 
-# ignore addon features
-features/addons
-spec/addons
-!features/addons/.gitkeep
-!spec/addons/.gitkeep
-
-# RVM/rbenv ruby version for local development
-.ruby-version
-
-# Ignore marvinJs
-
-public/marvinjs
-public/marvin4js-license.cxl
-
-# Ignore JetBrains
-.idea/
-
+# Build artifacts
+/public/packs
+/public/assets
+/public/packs-test
 /app/assets/builds/*
 !/app/assets/builds/.keep
 
-# Ignore automatically generated js-routes files.
+# Yarn
+.yarn-integrity
+yarn-error.log
+yarn-debug.log*
+
+# Auto-generated files
 /app/javascript/routes.js
 /app/javascript/routes.d.ts
+/app/javascript/src/componentLoader/components/*
 
-# Ignore generated reports PDF icons
+# =============================================================================
+# IDE / Editors
+# =============================================================================
+
+# JetBrains (IntelliJ, RubyMine, WebStorm, etc.)
+/.idea
+
+# VS Code
+/.vscode
+!/.vscode/settings.json
+!/.vscode/tasks.json
+!/.vscode/launch.json
+!/.vscode/extensions.json
+
+# Vim
+*.swp
+*.swo
+*~
+
+# Emacs
+\#*\#
+.#*
+
+# Sublime Text
+*.sublime-project
+*.sublime-workspace
+
+# =============================================================================
+# Operating System
+# =============================================================================
+
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+
+# Windows
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+
+# Linux
+*.bak
+
+# =============================================================================
+# Project Specific
+# =============================================================================
+
+# Addons
+/addons
+/features/addons
+/spec/addons
+!/features/addons/.gitkeep
+!/spec/addons/.gitkeep
+
+# ActiveStorage
+/storage/*
+!/storage/.keep
+
+# Public uploads/system files
+/public/system/*
+!/public/system/.keep
+
+# Third-party integrations
+/public/bio_eddie
+/public/marvinjs
+/public/marvin4js-license.cxl
+
+# Custom build script
+wmake.sh
+
+# Ruby version managers
+.ruby-version
+.ruby-gemset
+
+# Generated reports
 /app/assets/stylesheets/reports_pdf_icons.sass.scss
+
+# Miscellaneous
+*.orig
+*.out
+*.db
+*.pid
